@@ -18,3 +18,5 @@
 *.v64
 *.nds
 games/
+source/
+emulatorjs/

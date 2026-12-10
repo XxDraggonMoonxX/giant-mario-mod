@@ -13,7 +13,7 @@
 <body>
 <div id="game"><div class="wait" id="wait">Loading the emulator…</div></div>
 <script>
-const DATA_PATH = 'https://cdn.emulatorjs.org/stable/data/';
+const DATA_PATHS = ['emulatorjs/data/', 'https://cdn.emulatorjs.org/stable/data/'];
 
 const BUTTON = { B: 0, Y: 1, SELECT: 2, START: 3, UP: 4, DOWN: 5, LEFT: 6, RIGHT: 7, A: 8, X: 9, L: 10, R: 11 };
 
@@ -134,7 +134,6 @@ window.addEventListener('message', e => {
   window.EJS_core = msg.core;
   window.EJS_gameName = msg.name.replace(/\.[^.]+$/, '');
   window.EJS_gameUrl = URL.createObjectURL(new File([msg.data], msg.name));
-  window.EJS_pathtodata = DATA_PATH;
   window.EJS_color = '#ffcc33';
   window.EJS_backgroundColor = '#000000';
   if (msg.autostart) window.EJS_startOnLoaded = true;
@@ -147,16 +146,22 @@ window.addEventListener('message', e => {
     }
     parent.postMessage({ type: 'emu-started' }, '*');
   };
-  loadEmulator(3);
+  loadEmulator(0, 3);
 });
 
-function loadEmulator(triesLeft) {
+function loadEmulator(pathIndex, triesLeft) {
+  const path = DATA_PATHS[pathIndex];
+  window.EJS_pathtodata = path;
   const script = document.createElement('script');
-  script.src = DATA_PATH + 'loader.js';
+  script.src = path + 'loader.js';
   script.onerror = () => {
     script.remove();
+    if (pathIndex < DATA_PATHS.length - 1) {
+      loadEmulator(pathIndex + 1, triesLeft);
+      return;
+    }
     if (triesLeft > 1) {
-      setTimeout(() => loadEmulator(triesLeft - 1), 1500);
+      setTimeout(() => loadEmulator(pathIndex, triesLeft - 1), 1500);
       return;
     }
     document.getElementById('wait').textContent = 'The emulator could not load. Check your internet connection: SNES, Game Boy, GBA, Genesis and other systems download the emulator the first time you play.';
