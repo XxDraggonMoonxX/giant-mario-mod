@@ -538,6 +538,163 @@
           ]
         }
       ]
+    },
+    {
+      "names": [
+        "Sonic Advance 3"
+      ],
+      "system": "gba",
+      "source": "Codes and patches found and tested on Sonic Advance 3 (USA).",
+      "cheats": [
+        {
+          "name": "Speed shoes forever (you and your partner)",
+          "code": [
+            "8300161E 04B0",
+            "8300176E 04B0"
+          ]
+        },
+        {
+          "name": "Invincible like a star",
+          "code": [
+            "8300160C 04B0",
+            "230016FC 0040"
+          ]
+        },
+        {
+          "name": "Shield forever (comes back after every hit)",
+          "choices": [
+            {
+              "label": "Normal shield",
+              "code": [
+                "230016FC 0010"
+              ]
+            },
+            {
+              "label": "Magnetic shield",
+              "code": [
+                "230016FC 0020"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Can't be hurt (you blink)",
+          "code": [
+            "8300160A 0078"
+          ]
+        },
+        {
+          "name": "Rings stay at 99 (extra lives keep coming)",
+          "code": [
+            "8300094C 0063"
+          ]
+        },
+        {
+          "name": "Lives stay at 9",
+          "code": [
+            "33000954 0009"
+          ]
+        },
+        {
+          "name": "Timer stays at 0:00 (no time over)",
+          "code": [
+            "8300094E 0000"
+          ]
+        }
+      ],
+      "romMods": [
+        {
+          "name": "Start button in menus",
+          "note": "The game only lets A (X, Space or K) pick Main Game, your character or your partner. This makes Enter work there too.",
+          "check": [
+            [
+              556994,
+              "28 1c"
+            ],
+            [
+              558932,
+              "28 1c"
+            ],
+            [
+              625532,
+              "01 20"
+            ],
+            [
+              627948,
+              "01 20"
+            ]
+          ],
+          "choices": [
+            {
+              "label": "Works like A",
+              "patch": [
+                [
+                  556994,
+                  "09 20"
+                ],
+                [
+                  558932,
+                  "09 20"
+                ],
+                [
+                  625532,
+                  "09 20"
+                ],
+                [
+                  627948,
+                  "09 20"
+                ]
+              ]
+            },
+            {
+              "label": "Original (A only)",
+              "patch": null
+            }
+          ]
+        },
+        {
+          "name": "Speed shoes power",
+          "note": "Used whenever speed shoes are on, from an item box or the cheat below. Top speed multiplies both normal running and boost mode. The original speed shoes only raise acceleration (1.0x top speed, 2.0x acceleration). Changing this turns off the slow-down item in Battle mode.",
+          "check": [
+            [
+              82892,
+              "08 d0 20 68 40 00 20 60 28 68 40 00 28 60 27 e0"
+            ],
+            [
+              82912,
+              "61 46 c8 78 06 28 21 d1 18 1c 60 30 00 21 40 5e 00 28 1b d0 38 68 80 10 38 60 30 68 80 10 30 60 20 68 40 10 20 60 28 68 40 10 28 60 0e e0"
+            ]
+          ],
+          "patch": [
+            [
+              82892,
+              "2e d0 07 e0 c0 46 c0 46 c0 46 c0 46 c0 46 c0 46"
+            ],
+            [
+              82912,
+              "20 68 {acc} 21 48 43 c0 10 20 60 28 68 48 43 c0 10 28 60 38 68 {top} 21 48 43 80 11 38 60 30 68 48 43 80 11 30 60 12 e0 c0 46 c0 46 c0 46 c0 46"
+            ]
+          ],
+          "sliders": [
+            {
+              "id": "top",
+              "label": "Top speed",
+              "min": 64,
+              "max": 192,
+              "default": 64,
+              "unit": 64
+            },
+            {
+              "id": "acc",
+              "label": "Acceleration",
+              "min": 8,
+              "max": 96,
+              "default": 16,
+              "unit": 8
+            }
+          ]
+        }
+      ]
     }
   ]
 }
