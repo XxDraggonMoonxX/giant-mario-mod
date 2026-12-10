@@ -54,6 +54,47 @@
       ],
       "romMods": [
         {
+          "name": "Start button in menus",
+          "note": "The game only lets A (X, Space or K) pick Game Start, a character or a zone. This makes Enter work there too.",
+          "check": [
+            [
+              56814,
+              "01 20"
+            ],
+            [
+              369098,
+              "20 1c"
+            ],
+            [
+              402436,
+              "20 1c"
+            ]
+          ],
+          "choices": [
+            {
+              "label": "Works like A",
+              "patch": [
+                [
+                  56814,
+                  "09 20"
+                ],
+                [
+                  369098,
+                  "09 20"
+                ],
+                [
+                  402436,
+                  "09 20"
+                ]
+              ]
+            },
+            {
+              "label": "Original (A only)",
+              "patch": null
+            }
+          ]
+        },
+        {
           "name": "Partner who follows you",
           "note": "Works with any character you pick. All 3 other characters brings everyone else along. Crowd uses the two settings below. Starts at the next level or after a restart.",
           "check": [
